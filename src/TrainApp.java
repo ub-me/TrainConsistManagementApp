@@ -1,5 +1,6 @@
 import java.util.*;
 import java.util.stream.Collectors;
+import java.util.regex.*;
 
 public class TrainApp {
 
@@ -7,41 +8,39 @@ public class TrainApp {
 
         System.out.println("=== Train Consist Management App ===");
 
+        // UC1–UC10 code here...
+
         // =========================
-        // UC9: Group Bogies by Type
+        // UC11: Regex Validation
         // =========================
 
-        List<Bogie> bogies = new ArrayList<>();
+        Scanner sc = new Scanner(System.in);
 
-        // Add bogies
-        bogies.add(new Bogie("Sleeper", 72, "Passenger"));
-        bogies.add(new Bogie("AC Chair", 60, "Passenger"));
-        bogies.add(new Bogie("First Class", 24, "Passenger"));
-        bogies.add(new Bogie("Cargo Rectangular", 100, "Goods"));
-        bogies.add(new Bogie("Cargo Cylindrical", 120, "Goods"));
+        System.out.print("\nEnter Train ID: ");
+        String trainId = sc.nextLine();
 
-        // Display all bogies
-        System.out.println("\nAll Bogies:");
-        System.out.println(bogies);
+        System.out.print("Enter Cargo Code: ");
+        String cargoCode = sc.nextLine();
 
-        // Group by type
-        Map<String, List<Bogie>> grouped = bogies.stream()
-                .collect(Collectors.groupingBy(b -> b.type));
+        String trainRegex = "TRN-\\d{4}";
+        String cargoRegex = "PET-[A-Z]{2}";
 
-        // Display grouped result
-        System.out.println("\nGrouped Bogies:");
+        Pattern trainPattern = Pattern.compile(trainRegex);
+        Pattern cargoPattern = Pattern.compile(cargoRegex);
 
-        grouped.forEach((key, value) -> {
-            System.out.println(key + " → " + value);
-        });// =========================
-// UC10: Total Seat Calculation (reduce)
-// =========================
+        Matcher trainMatcher = trainPattern.matcher(trainId);
+        Matcher cargoMatcher = cargoPattern.matcher(cargoCode);
 
-// Calculate total capacity
-        int totalSeats = bogies.stream()
-                .map(b -> b.capacity)          // extract capacity
-                .reduce(0, Integer::sum);      // sum all values
+        if (trainMatcher.matches()) {
+            System.out.println("Train ID is VALID");
+        } else {
+            System.out.println("Train ID is INVALID");
+        }
 
-        System.out.println("\nTotal Seating Capacity: " + totalSeats);
+        if (cargoMatcher.matches()) {
+            System.out.println("Cargo Code is VALID");
+        } else {
+            System.out.println("Cargo Code is INVALID");
+        }
     }
 }
