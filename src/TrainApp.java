@@ -1,47 +1,43 @@
-import java.util.Arrays;
-
 public class TrainApp {
 
-    // Binary Search Method
-    public static boolean binarySearch(String[] bogieIds, String key) {
-        int low = 0;
-        int high = bogieIds.length - 1;
+    // Search operation with validation
+    public static boolean searchBogie(String[] bogies, String key) {
 
-        while (low <= high) {
-            int mid = (low + high) / 2;
-
-            int cmp = bogieIds[mid].compareTo(key);
-
-            if (cmp == 0)
-                return true;
-            else if (cmp < 0)
-                low = mid + 1;
-            else
-                high = mid - 1;
+        // ✅ Fail-fast validation
+        if (bogies == null || bogies.length == 0) {
+            throw new IllegalStateException("No bogies available. Cannot perform search operation.");
         }
+
+        // 🔍 Linear search
+        for (String bogie : bogies) {
+            if (bogie.equals(key)) {
+                return true;
+            }
+        }
+
         return false;
     }
 
+    // Main method for testing UC20
     public static void main(String[] args) {
 
-        // UC19: Binary Search
+        // Test Case 1: Empty array → Exception
+        try {
+            String[] bogies1 = {};
+            System.out.println(searchBogie(bogies1, "BG101"));
+        } catch (IllegalStateException e) {
+            System.out.println("Exception: " + e.getMessage());
+        }
 
-        String[] bogieIds = {"BG309", "BG101", "BG550", "BG205", "BG412"};
+        // Test Case 2: Bogie found
+        String[] bogies2 = {"BG101", "BG205", "BG309"};
+        System.out.println("Found BG205: " + searchBogie(bogies2, "BG205"));
 
-        // Step 1: Sort (MANDATORY)
-        Arrays.sort(bogieIds);
+        // Test Case 3: Bogie not found
+        System.out.println("Found BG999: " + searchBogie(bogies2, "BG999"));
 
-        System.out.println("Sorted Bogie IDs: " + Arrays.toString(bogieIds));
-
-        // Step 2: Search
-        String searchKey = "BG205";
-
-        boolean found = binarySearch(bogieIds, searchKey);
-
-        // Step 3: Output
-        if (found)
-            System.out.println("Bogie " + searchKey + " FOUND");
-        else
-            System.out.println("Bogie " + searchKey + " NOT FOUND");
+        // Test Case 4: Single element case
+        String[] bogies3 = {"BG101"};
+        System.out.println("Found BG101: " + searchBogie(bogies3, "BG101"));
     }
 }
