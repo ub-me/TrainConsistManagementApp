@@ -1,5 +1,4 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public class TrainApp {
 
@@ -7,41 +6,42 @@ public class TrainApp {
 
         System.out.println("=== Train Consist Management App ===");
 
-        // UC1: Initialize train consist
+        // UC1: Initialize
         List<String> trainConsist = new ArrayList<>();
-        System.out.println("Train initialized successfully.");
         System.out.println("Initial bogie count: " + trainConsist.size());
 
         // =========================
         // UC2: Passenger Bogies
         // =========================
-
-        // Create passenger bogies list
         List<String> passengerBogies = new ArrayList<>();
 
-        // Add bogies
         passengerBogies.add("Sleeper");
         passengerBogies.add("AC Chair");
         passengerBogies.add("First Class");
 
-        // Display after adding
-        System.out.println("\nPassenger bogies after addition:");
+        System.out.println("\nPassenger bogies:");
         System.out.println(passengerBogies);
 
-        // Remove one bogie
         passengerBogies.remove("AC Chair");
 
-        System.out.println("\nAfter removing AC Chair:");
+        System.out.println("\nAfter removal:");
         System.out.println(passengerBogies);
 
-        // Check existence
-        boolean exists = passengerBogies.contains("Sleeper");
+        System.out.println("\nSleeper exists? " + passengerBogies.contains("Sleeper"));
 
-        System.out.println("\nDoes Sleeper exist? " + exists);
+        // =========================
+        // UC3: Unique Bogie IDs
+        // =========================
+        Set<String> bogieIds = new HashSet<>();
 
-        // Final state
-        System.out.println("\nFinal passenger bogie list:");
-        System.out.println(passengerBogies);
+        bogieIds.add("BG101");
+        bogieIds.add("BG102");
+        bogieIds.add("BG103");
+        bogieIds.add("BG101"); // duplicate
+        bogieIds.add("BG102"); // duplicate
+
+        System.out.println("\nUnique Bogie IDs:");
+        System.out.println(bogieIds);
 
         System.out.println("\nProgram continues...");
     }
