@@ -38,5 +38,26 @@ public class TrainApp {
         Arrays.sort(bogieNames);
 
         System.out.println("\nAfter Sorting:");
-        System.out.println(Arrays.toString(bogieNames));    }
+        System.out.println(Arrays.toString(bogieNames)); // =========================
+// UC18: Linear Search
+// =========================
+
+        String[] bogieIds = {"BG101", "BG205", "BG309", "BG412", "BG550"};
+
+        String searchKey = "BG309"; // change this to test
+
+        boolean found = false;
+
+// Linear Search
+        for (int i = 0; i < bogieIds.length; i++) {
+            if (bogieIds[i].equals(searchKey)) {
+                found = true;
+                System.out.println("Bogie Found at position: " + i);
+                break; // stop immediately
+            }
+        }
+
+        if (!found) {
+            System.out.println("Bogie ID not found");
+        }   }
 }
