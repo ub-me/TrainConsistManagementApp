@@ -1,9 +1,22 @@
 class GoodsBogie {
-    String type;   // Cylindrical / Open / Box
-    String cargo;  // Petroleum / Coal / Grain
+    String type;
+    String cargo;
 
-    GoodsBogie(String type, String cargo) {
+    // Constructor (ONLY type)
+    GoodsBogie(String type) {
         this.type = type;
+    }
+
+    // Method to assign cargo
+    void assignCargo(String cargo) {
+
+        // Rule: Rectangular cannot carry Petroleum
+        if (type.equals("Rectangular") && cargo.equals("Petroleum")) {
+            throw new CargoSafetyException(
+                    "Unsafe: Rectangular bogie cannot carry Petroleum"
+            );
+        }
+
         this.cargo = cargo;
     }
 
