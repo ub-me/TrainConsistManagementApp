@@ -42,5 +42,34 @@ public class TrainApp {
         } else {
             System.out.println("Cargo Code is INVALID");
         }
-    }
+// =========================
+// UC12: Safety Compliance Check
+// =========================
+
+        List<GoodsBogie> goodsBogies = new ArrayList<>();
+
+// Add goods bogies
+        goodsBogies.add(new GoodsBogie("Cylindrical", "Petroleum"));
+        goodsBogies.add(new GoodsBogie("Open", "Coal"));
+        goodsBogies.add(new GoodsBogie("Box", "Grain"));
+
+// Try invalid case (uncomment to test)
+// goodsBogies.add(new GoodsBogie("Cylindrical", "Coal"));
+
+        System.out.println("\nGoods Bogies:");
+        System.out.println(goodsBogies);
+
+// Safety check using allMatch
+        boolean isSafe = goodsBogies.stream()
+                .allMatch(b ->
+                        !b.type.equals("Cylindrical") ||
+                                b.cargo.equals("Petroleum")
+                );
+
+        System.out.println("\nSafety Status:");
+        if (isSafe) {
+            System.out.println("Train is SAFE ✅");
+        } else {
+            System.out.println("Train is UNSAFE ❌");
+        }    }
 }
