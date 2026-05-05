@@ -33,6 +33,15 @@ public class TrainApp {
 
         grouped.forEach((key, value) -> {
             System.out.println(key + " → " + value);
-        });
+        });// =========================
+// UC10: Total Seat Calculation (reduce)
+// =========================
+
+// Calculate total capacity
+        int totalSeats = bogies.stream()
+                .map(b -> b.capacity)          // extract capacity
+                .reduce(0, Integer::sum);      // sum all values
+
+        System.out.println("\nTotal Seating Capacity: " + totalSeats);
     }
 }
