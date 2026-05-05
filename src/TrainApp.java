@@ -1,63 +1,47 @@
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Arrays;
+
 public class TrainApp {
+
+    // Binary Search Method
+    public static boolean binarySearch(String[] bogieIds, String key) {
+        int low = 0;
+        int high = bogieIds.length - 1;
+
+        while (low <= high) {
+            int mid = (low + high) / 2;
+
+            int cmp = bogieIds[mid].compareTo(key);
+
+            if (cmp == 0)
+                return true;
+            else if (cmp < 0)
+                low = mid + 1;
+            else
+                high = mid - 1;
+        }
+        return false;
+    }
 
     public static void main(String[] args) {
 
-        // Welcome Message
-        System.out.println("=== Train Consist Management App ===");
+        // UC19: Binary Search
 
-        // Initialize Train Consist (Empty List)
-        List<String> trainConsist = new ArrayList<>();
+        String[] bogieIds = {"BG309", "BG101", "BG550", "BG205", "BG412"};
 
-        // Display Initial Bogie Count
-        System.out.println("Train initialized successfully.");
-        System.out.println("Initial bogie count: " + trainConsist.size());
+        // Step 1: Sort (MANDATORY)
+        Arrays.sort(bogieIds);
 
-        // Continue program
-        System.out.println("System is ready to add bogies...");
-// =========================
-// UC17: Arrays.sort()
-// =========================
+        System.out.println("Sorted Bogie IDs: " + Arrays.toString(bogieIds));
 
- // (place at top of file)
+        // Step 2: Search
+        String searchKey = "BG205";
 
-        String[] bogieNames = {
-                "Sleeper",
-                "AC Chair",
-                "First Class",
-                "General",
-                "Luxury"
-        };
+        boolean found = binarySearch(bogieIds, searchKey);
 
-        System.out.println("Before Sorting:");
-        System.out.println(Arrays.toString(bogieNames));
-
-// Built-in sorting
-        Arrays.sort(bogieNames);
-
-        System.out.println("\nAfter Sorting:");
-        System.out.println(Arrays.toString(bogieNames)); // =========================
-// UC18: Linear Search
-// =========================
-
-        String[] bogieIds = {"BG101", "BG205", "BG309", "BG412", "BG550"};
-
-        String searchKey = "BG309"; // change this to test
-
-        boolean found = false;
-
-// Linear Search
-        for (int i = 0; i < bogieIds.length; i++) {
-            if (bogieIds[i].equals(searchKey)) {
-                found = true;
-                System.out.println("Bogie Found at position: " + i);
-                break; // stop immediately
-            }
-        }
-
-        if (!found) {
-            System.out.println("Bogie ID not found");
-        }   }
+        // Step 3: Output
+        if (found)
+            System.out.println("Bogie " + searchKey + " FOUND");
+        else
+            System.out.println("Bogie " + searchKey + " NOT FOUND");
+    }
 }
