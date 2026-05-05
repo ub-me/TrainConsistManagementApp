@@ -1,14 +1,16 @@
 class Bogie {
     String name;
     int capacity;
+    String type; // Passenger or Goods
 
     // Constructor
-    Bogie(String name, int capacity) {
+    Bogie(String name, int capacity, String type) {
         this.name = name;
         this.capacity = capacity;
+        this.type = type;
     }
 
-    // toString for printing
+    // For clean printing
     @Override
     public String toString() {
         return name + " → " + capacity;
