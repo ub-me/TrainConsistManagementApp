@@ -126,5 +126,26 @@ public class TrainApp {
 
         System.out.println("\nAfter Sorting (Ascending by Capacity):");
         System.out.println(bogies);
+        // =========================
+// UC8: Filter Bogies using Stream
+// =========================
+
+        List<Bogie> bogies = new ArrayList<>();
+
+        bogies.add(new Bogie("Sleeper", 72));
+        bogies.add(new Bogie("AC Chair", 60));
+        bogies.add(new Bogie("First Class", 24));
+        bogies.add(new Bogie("Luxury AC", 80));
+
+        System.out.println("\nAll Bogies:");
+        System.out.println(bogies);
+
+// Filter: capacity > 60
+        List<Bogie> filtered = bogies.stream()
+                .filter(b -> b.capacity > 60)
+                .toList();
+
+        System.out.println("\nFiltered Bogies (Capacity > 60):");
+        System.out.println(filtered);
     }
 }
