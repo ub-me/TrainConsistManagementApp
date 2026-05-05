@@ -71,5 +71,50 @@ public class TrainApp {
             System.out.println("Train is SAFE ✅");
         } else {
             System.out.println("Train is UNSAFE ❌");
-        }    }
+        } // =========================
+// UC13: Performance Comparison
+// =========================
+
+// Create large dataset
+        List<Bogie> bigList = new ArrayList<>();
+
+        for (int i = 1; i <= 100000; i++) {
+            bigList.add(new Bogie("Bogie" + i, (i % 100) + 20, "Passenger"));
+        }
+
+// -------------------------
+// Loop-based filtering
+// -------------------------
+        long startLoop = System.nanoTime();
+
+        List<Bogie> loopResult = new ArrayList<>();
+        for (Bogie b : bigList) {
+            if (b.capacity > 60) {
+                loopResult.add(b);
+            }
+        }
+
+        long endLoop = System.nanoTime();
+        long loopTime = endLoop - startLoop;
+
+// -------------------------
+// Stream-based filtering
+// -------------------------
+        long startStream = System.nanoTime();
+
+        List<Bogie> streamResult = bigList.stream()
+                .filter(b -> b.capacity > 60)
+                .toList();
+
+        long endStream = System.nanoTime();
+        long streamTime = endStream - startStream;
+
+// -------------------------
+// Output Results
+// -------------------------
+        System.out.println("\nLoop Result Size: " + loopResult.size());
+        System.out.println("Stream Result Size: " + streamResult.size());
+
+        System.out.println("\nLoop Execution Time: " + loopTime + " ns");
+        System.out.println("Stream Execution Time: " + streamTime + " ns");   }
 }
