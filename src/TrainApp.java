@@ -72,5 +72,23 @@ public class TrainApp {
 
         System.out.println("\nAfter removing first and last bogie:");
         System.out.println(train);
+        // =========================
+// UC5: LinkedHashSet (Ordered + Unique)
+// =========================
+
+        LinkedHashSet<String> trainFormation = new LinkedHashSet<>();
+
+// Add bogies
+        trainFormation.add("Engine");
+        trainFormation.add("Sleeper");
+        trainFormation.add("Cargo");
+        trainFormation.add("Guard");
+
+// Add duplicate intentionally
+        trainFormation.add("Sleeper"); // duplicate (ignored)
+
+// Display formation
+        System.out.println("\nTrain Formation (Ordered & Unique):");
+        System.out.println(trainFormation);
     }
 }
