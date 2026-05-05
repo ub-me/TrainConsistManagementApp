@@ -116,5 +116,19 @@ public class TrainApp {
         System.out.println("Stream Result Size: " + streamResult.size());
 
         System.out.println("\nLoop Execution Time: " + loopTime + " ns");
-        System.out.println("Stream Execution Time: " + streamTime + " ns");   }
+        System.out.println("Stream Execution Time: " + streamTime + " ns");// =========================
+// UC14: Custom Exception Handling
+// =========================
+
+        try {
+            PassengerBogie b1 = new PassengerBogie("Sleeper", 72);
+            System.out.println("\nCreated: " + b1);
+
+            // Invalid case
+            PassengerBogie b2 = new PassengerBogie("AC Chair", -10);
+            System.out.println("Created: " + b2);
+
+        } catch (InvalidCapacityException e) {
+            System.out.println("\nError: " + e.getMessage());
+        }   }
 }
