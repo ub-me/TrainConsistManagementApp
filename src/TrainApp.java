@@ -107,5 +107,24 @@ public class TrainApp {
         for (Map.Entry<String, Integer> entry : bogieCapacity.entrySet()) {
             System.out.println(entry.getKey() + " → " + entry.getValue());
         }
+        // =========================
+// UC7: Sort Bogies by Capacity
+// =========================
+
+        List<Bogie> bogies = new ArrayList<>();
+
+// Add bogie objects
+        bogies.add(new Bogie("Sleeper", 72));
+        bogies.add(new Bogie("AC Chair", 60));
+        bogies.add(new Bogie("First Class", 24));
+
+        System.out.println("\nBefore Sorting:");
+        System.out.println(bogies);
+
+// Sort using Comparator (by capacity)
+        bogies.sort(Comparator.comparingInt(b -> b.capacity));
+
+        System.out.println("\nAfter Sorting (Ascending by Capacity):");
+        System.out.println(bogies);
     }
 }
